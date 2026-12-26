@@ -72,6 +72,7 @@ int main() {
     int n = sizeof(items) / sizeof(items[0]);
     srand(time(NULL));
     int prev = fluid_player_get_current_tick(pl);
+    int score = 0;
 
     while (1) {
         char *item = items[rand() % n];
@@ -95,7 +96,7 @@ int main() {
             if (beats > 16) beats = 16;
             if (beats != last_beats) {
                 last_beats = beats;
-                printf("\033[2J\033[HType Fast!: %s\n[", item);
+                printf("\033[2J\033[HScore: %d\nType Fast!: %s\n[", score, item);
                 for (int i = 0; i < 16; i++)
                     putchar(i < beats ? '#' : '-');
                 printf("] %d\n%s", beats, input);
@@ -119,9 +120,10 @@ int main() {
         }
 
         if (!entered || strcmp(input, item) != 0) {
-            printf("\nUh, oh!\n");
+            printf("\nUh, oh!\nScore: %d\n", score);
             break;
         }
+        score += strlen(item) * 100;
         addBpm();
     }
 
